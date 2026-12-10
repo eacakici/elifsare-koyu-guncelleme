@@ -1,0 +1,29 @@
+{
+ "ad": "0.23.1",
+ "boyut": 115045346,
+ "sha256": "19cf886ec53207f638685a1b040c5a58dbef90cbbeddf33292d7a5d7bb250503",
+ "parcalar": [
+  {
+   "url": "https://raw.githubusercontent.com/eacakici/elifsare-koyu-guncelleme/main/apk/0.23.1.p00",
+   "boyut": 47185920
+  },
+  {
+   "url": "https://raw.githubusercontent.com/eacakici/elifsare-koyu-guncelleme/main/apk/0.23.1.p01",
+   "boyut": 47185920
+  },
+  {
+   "url": "https://raw.githubusercontent.com/eacakici/elifsare-koyu-guncelleme/main/apk/0.23.1.p02",
+   "boyut": 20673506
+  }
+ ],
+ "tarih": "10 Aralık 2026",
+ "baslik": "Ahır ve Garaj: yeni atlar, bisikletler ve süsler!",
+ "maddeler": [
+  "Araçlarım'daki yeni Ahır ve Garaj düğmesine bas.",
+  "Yeni atlar: kar beyazı Kartopu, en hızlı at Gece Yıldızı ve minik benekli pony Pıtırcık!",
+  "Yeni bisikletler: hızlı Dağ Kaşifi ve zıplayabilen Yıldız BMX.",
+  "Atını süsle: eyer, örtü, dizgin, yeleye kurdele ve çiçek, kuyruk kurdelesi, unicorn boynuzu, tozluk.",
+  "Bisikletini süsle: ayıcıklı sepet, kalp zil, çıkartmalar, gece parlayan teker ışıkları, püskül.",
+  "Padoktaki öteki atlarına dokun, hemen binersin. Arkadaşların da süslü atını görür!"
+ ]
+}
