@@ -1,0 +1,53 @@
+name: iPhone IPA
+on:
+  push:
+    branches: [ "claude/project-thread-1p7191" ]
+    paths: [ "ios/**", ".github/workflows/ios.yml" ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode projesini aç
+        run: |
+          set -e
+          if [ ! -f ios/surum.txt ]; then echo "ios/ yok, deneme"; xcodebuild -version; exit 0; fi
+          cat ios/parca/proje.zip.* > /tmp/proje.zip
+          mkdir -p /tmp/x && cd /tmp/x && unzip -q /tmp/proje.zip && ls -la
+      - name: Derle (imzasız)
+        run: |
+          set -e
+          [ -f ios/surum.txt ] || exit 0
+          cd /tmp/x
+          PROJ=$(ls -d *.xcodeproj | head -1); AD="${PROJ%.xcodeproj}"
+          echo "proje: $AD"
+          xcodebuild -version
+          xcodebuild -project "$PROJ" -scheme "$AD" -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath /tmp/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" build | tail -60
+          APP=$(ls -d /tmp/dd/Build/Products/Release-iphoneos/*.app | head -1)
+          echo "app: $APP"; du -sh "$APP"
+          mkdir -p /tmp/ipa/Payload && cp -R "$APP" /tmp/ipa/Payload/
+          cd /tmp/ipa && zip -qry /tmp/ElifSareninKoyu.ipa Payload && ls -la /tmp/ElifSareninKoyu.ipa
+          shasum -a 256 /tmp/ElifSareninKoyu.ipa
+      - name: IPA'yı ios-cikti dalına koy
+        run: |
+          set -e
+          [ -f /tmp/ElifSareninKoyu.ipa ] || exit 0
+          V=$(cat ios/surum.txt)
+          mkdir -p /tmp/cikti && cd /tmp/cikti && git init -q -b ios-cikti
+          split -b 45m -d /tmp/ElifSareninKoyu.ipa ElifSareninKoyu-$V.ipa.p
+          shasum -a 256 /tmp/ElifSareninKoyu.ipa > sha256.txt; echo "$V" > surum.txt
+          git add . && git -c user.name=ios-derleme -c user.email=ios@localhost commit -qm "IPA $V"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-cikti
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ipa
+          path: /tmp/ElifSareninKoyu.ipa
+          if-no-files-found: ignore
