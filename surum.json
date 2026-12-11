@@ -1,0 +1,27 @@
+{
+ "ad": "0.24.0",
+ "boyut": 115078416,
+ "sha256": "4863064a64d94b51b6a0cfcdd173ab1bc7b251d666d9caf18b06a292f2241e89",
+ "parcalar": [
+  {
+   "url": "https://raw.githubusercontent.com/eacakici/elifsare-koyu-guncelleme/main/apk/0.24.0.p00",
+   "boyut": 47185920
+  },
+  {
+   "url": "https://raw.githubusercontent.com/eacakici/elifsare-koyu-guncelleme/main/apk/0.24.0.p01",
+   "boyut": 47185920
+  },
+  {
+   "url": "https://raw.githubusercontent.com/eacakici/elifsare-koyu-guncelleme/main/apk/0.24.0.p02",
+   "boyut": 20706576
+  }
+ ],
+ "tarih": "11 Aralık 2026",
+ "baslik": "Arkadaşınla birlikte bin, birlikte oyna!",
+ "maddeler": [
+  "Arkadaşın ata ya da bisiklete binince yanına git ve \"Arkasına Bin\" de: ikiniz aynı atta gidersiniz!",
+  "Yeni iki kişilik Köy Arabası evin yanında. Sen sür, arkadaşın \"Yanına Bin\" desin. Araçlarım'dan da çağırabilirsin.",
+  "Arkadaş düğmesindeki yeni Oyunlar sekmesi: Yarış, Saklambaç, Ebelemece ve Dans Partisi. Kazanan 15, katılan 5 altın alır.",
+  "Çantandaki çiçek, elma, havuç gibi şeyleri yanındaki arkadaşına hediye edebilirsin."
+ ]
+}
