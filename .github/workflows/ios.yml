@@ -18,6 +18,9 @@ jobs:
           if [ ! -f ios/surum.txt ]; then echo "ios/ yok, deneme"; xcodebuild -version; exit 0; fi
           cat ios/parca/proje.zip.* > /tmp/proje.zip
           mkdir -p /tmp/x && cd /tmp/x && unzip -q /tmp/proje.zip && ls -la
+          # Godot adı XML kaçışlı yazıyor (Sare&apos;nin); düzelt
+          sed -i '' "s/\&apos;/'/g" *.xcodeproj/project.pbxproj
+          grep -n "CFBundleDisplayName" *.xcodeproj/project.pbxproj
       - name: Derle (imzasız)
         run: |
           set -e
